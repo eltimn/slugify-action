@@ -1,6 +1,6 @@
 import { getInput, setOutput, setFailed } from '@actions/core'
 import { context } from '@actions/github'
-import slugify from './slugify.js'
+import slugify, { parseRef } from './slugify.js'
 
 const defaultShaLength = 7
 
@@ -23,8 +23,7 @@ try {
     setOutput('sha', sha)
     console.log(`Output variables set for pull_request event: ${branch}-${sha}`)
   } else if (context.eventName === 'push' || context.eventName === 'workflow_dispatch' || context.eventName === 'schedule') {
-    const parts = context.ref.split('/')
-    const branch = slugify(parts[parts.length - 1])
+    const branch = slugify(parseRef(context.ref))
     const sha = context.sha.slice(0, shaLength)
     setOutput('branch', branch)
     setOutput('sha', sha)

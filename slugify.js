@@ -34,4 +34,6 @@ const slugify = branch => {
   return ret
 }
 
+export const parseRef = ref => ref.replace(/^refs\/(heads|tags)\//, '')
+
 export default slugify
