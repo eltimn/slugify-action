@@ -19,7 +19,7 @@ process it as follows:
 - required: false
 - default: '7'
 
-## outputs:
+## outputs
 
 `branch`:
 
