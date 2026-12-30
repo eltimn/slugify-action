@@ -36903,6 +36903,12 @@ const slugify = branch => {
   return ret
 }
 
+/**
+ * Strip the leading refs/heads/ or refs/tags/ prefix from a Git ref
+ * while preserving any slashes in the branch or tag name itself.
+ */
+const extractRefName = ref => ref.replace(/^refs\/(heads|tags)\//, '')
+
 /* harmony default export */ const slugify_0 = (slugify);
 
 ;// CONCATENATED MODULE: ./index.js
@@ -36931,8 +36937,7 @@ try {
     setOutput('sha', sha)
     console.log(`Output variables set for pull_request event: ${branch}-${sha}`)
   } else if (github_context.eventName === 'push' || github_context.eventName === 'workflow_dispatch' || github_context.eventName === 'schedule') {
-    const parts = github_context.ref.split('/')
-    const branch = slugify_0(parts[parts.length - 1])
+    const branch = slugify_0(extractRefName(github_context.ref))
     const sha = github_context.sha.slice(0, shaLength)
     setOutput('branch', branch)
     setOutput('sha', sha)

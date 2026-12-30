@@ -34,4 +34,10 @@ const slugify = branch => {
   return ret
 }
 
+/**
+ * Strip the leading refs/heads/ or refs/tags/ prefix from a Git ref
+ * while preserving any slashes in the branch or tag name itself.
+ */
+export const extractRefName = ref => ref.replace(/^refs\/(heads|tags)\//, '')
+
 export default slugify
